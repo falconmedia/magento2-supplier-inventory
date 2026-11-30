@@ -56,7 +56,7 @@ class DeliveryTime
     }
 
     /**
-     * Customer facing label, for example "3-5 Werkdagen".
+     * Customer facing label, for example "3-5 business days".
      *
      * @return string
      */

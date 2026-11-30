@@ -31,7 +31,7 @@ class CartItemSupplierInventory implements ArgumentInterface
     }
 
     /**
-     * Returns supplier stock label (translated levertijd of voorraadmelding) for a cart item.
+     * Returns supplier stock label (translated delivery time or stock message) for a cart item.
      */
     public function getStockLabel(QuoteItem $item): ?string
     {

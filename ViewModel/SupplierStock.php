@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 /**
- * @author    Henk Valk (henk@falconmedia.nl)
+ * @author    Falcon Media
  * @package   Magento 2 SupplierInventory Package
  * @copyright Copyright (c) 2025 Falcon Media (https://www.falconmedia.nl)
  */

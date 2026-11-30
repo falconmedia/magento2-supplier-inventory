@@ -17,7 +17,7 @@ class ConfigurablePlugin
     }
 
     /**
-     * Add delivery status per child product to JSON config so dropdown options can show e.g. "10oz (2-3 werkdagen levertijd)".
+     * Add delivery status per child product to JSON config so dropdown options can show e.g. "10oz (2-3 business days delivery time)".
      */
     public function afterGetJsonConfig(Configurable $subject, string $result): string
     {
