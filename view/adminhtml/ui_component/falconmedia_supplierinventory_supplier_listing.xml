@@ -1,145 +1,205 @@
 <?xml version="1.0" ?>
-<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
-	<argument name="data" xsi:type="array">
-		<item name="js_config" xsi:type="array">
-			<item name="provider" xsi:type="string">falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing_data_source</item>
-		</item>
-	</argument>
-	<settings>
-		<spinner>falconmedia_supplierinventory_supplier_columns</spinner>
-		<deps>
-			<dep>falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing_data_source</dep>
-		</deps>
-		<buttons>
-			<button name="add">
-				<url path="*/*/new"/>
-				<class>primary</class>
-				<label translate="true">Add new Supplier</label>
-			</button>
-		</buttons>
-	</settings>
-	<dataSource component="Magento_Ui/js/grid/provider" name="falconmedia_supplierinventory_supplier_listing_data_source">
-		<settings>
-			<updateUrl path="mui/index/render"/>
-		</settings>
-		<aclResource>FalconMedia_SupplierInventory::Supplier</aclResource>
-		<dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider" name="falconmedia_supplierinventory_supplier_listing_data_source">
-			<settings>
-				<requestFieldName>id</requestFieldName>
-				<primaryFieldName>supplier_id</primaryFieldName>
-			</settings>
-		</dataProvider>
-	</dataSource>
-	<listingToolbar name="listing_top">
-		<settings>
-			<sticky>true</sticky>
-		</settings>
-		<bookmark name="bookmarks"/>
-		<columnsControls name="columns_controls"/>
-		<filters name="listing_filters"/>
-		<paging name="listing_paging"/>
-	</listingToolbar>
-	<columns name="falconmedia_supplierinventory_supplier_columns">
-		<settings>
-			<editorConfig>
-				<param name="selectProvider" xsi:type="string">falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_columns.ids</param>
-				<param name="enabled" xsi:type="boolean">true</param>
-				<param name="indexField" xsi:type="string">supplier_id</param>
-				<param name="clientConfig" xsi:type="array">
-					<item name="saveUrl" path="falconmedia_supplierinventory/Supplier/inlineEdit" xsi:type="url"/>
-					<item name="validateBeforeSave" xsi:type="boolean">false</item>
-				</param>
-			</editorConfig>
-			<childDefaults>
-				<param name="fieldAction" xsi:type="array">
-					<item name="provider" xsi:type="string">falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_columns_editor</item>
-					<item name="target" xsi:type="string">startEdit</item>
-					<item name="params" xsi:type="array">
-						<item name="0" xsi:type="string">${ $.$data.rowIndex }</item>
-						<item name="1" xsi:type="boolean">true</item>
-					</item>
-				</param>
-			</childDefaults>
-		</settings>
-		<selectionsColumn name="ids">
-			<settings>
-				<indexField>supplier_id</indexField>
-			</settings>
-		</selectionsColumn>
-		<column name="supplier_id">
-			<settings>
-				<filter>text</filter>
-				<sorting>asc</sorting>
-				<label translate="true">ID</label>
-			</settings>
-		</column>
-		<column name="supplier_name">
-			<settings>
-				<filter>text</filter>
-				<label translate="true">Supplier Name</label>
-				<editor>
-					<editorType>text</editorType>
-					<validation>
-						<rule name="required-entry" xsi:type="boolean">false</rule>
-					</validation>
-				</editor>
-			</settings>
-		</column>
-		<column name="supplier_shipping_days">
-			<settings>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">
+                falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing_data_source
+            </item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>falconmedia_supplierinventory_supplier_columns</spinner>
+        <deps>
+            <dep>
+                falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing_data_source
+            </dep>
+        </deps>
+        <buttons>
+            <button name="add">
+                <url path="*/*/new"/>
+                <class>primary</class>
+                <label translate="true">Add new Supplier</label>
+            </button>
+        </buttons>
+    </settings>
+    <dataSource component="Magento_Ui/js/grid/provider"
+                name="falconmedia_supplierinventory_supplier_listing_data_source">
+        <settings>
+            <!-- The grid storage indexes records by entity_id unless told otherwise. -->
+            <storageConfig>
+                <param name="indexField" xsi:type="string">supplier_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>FalconMedia_SupplierInventory::Supplier</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="falconmedia_supplierinventory_supplier_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>supplier_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <massaction name="listing_massaction">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="selectProvider" xsi:type="string">falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_columns.ids</item>
+                    <item name="indexField" xsi:type="string">supplier_id</item>
+                </item>
+            </argument>
+            <action name="enable_cron">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="type" xsi:type="string">enable_cron</item>
+                        <item name="label" xsi:type="string" translate="true">Enable cron</item>
+                        <item name="url" xsi:type="url" path="falconmedia_supplierinventory/supplier/massEnableCron"/>
+                        <item name="confirm" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Enable cron</item>
+                            <item name="message" xsi:type="string" translate="true">Are you sure you want to enable cron for the selected suppliers?</item>
+                        </item>
+                    </item>
+                </argument>
+            </action>
+            <action name="disable_cron">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="type" xsi:type="string">disable_cron</item>
+                        <item name="label" xsi:type="string" translate="true">Disable cron</item>
+                        <item name="url" xsi:type="url" path="falconmedia_supplierinventory/supplier/massDisableCron"/>
+                        <item name="confirm" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Disable cron</item>
+                            <item name="message" xsi:type="string" translate="true">Are you sure you want to disable cron for the selected suppliers?</item>
+                        </item>
+                    </item>
+                </argument>
+            </action>
+        </massaction>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="falconmedia_supplierinventory_supplier_columns">
+        <settings>
+            <editorConfig>
+                <param name="selectProvider" xsi:type="string">
+                    falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_columns.ids
+                </param>
+                <param name="enabled" xsi:type="boolean">true</param>
+                <param name="indexField" xsi:type="string">supplier_id</param>
+                <param name="clientConfig" xsi:type="array">
+                    <item name="saveUrl" path="falconmedia_supplierinventory/Supplier/inlineEdit" xsi:type="url"/>
+                    <item name="validateBeforeSave" xsi:type="boolean">false</item>
+                </param>
+            </editorConfig>
+            <childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">
+                        falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_listing.falconmedia_supplierinventory_supplier_columns_editor
+                    </item>
+                    <item name="target" xsi:type="string">startEdit</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">${ $.$data.rowIndex }</item>
+                        <item name="1" xsi:type="boolean">true</item>
+                    </item>
+                </param>
+            </childDefaults>
+        </settings>
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>supplier_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="supplier_id">
+            <settings>
+                <filter>text</filter>
+                <sorting>asc</sorting>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        <column name="supplier_name">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Supplier Name</label>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="include_in_cron" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <label translate="true">Include in cron</label>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                <editor>
+                    <editorType>select</editorType>
+                </editor>
+            </settings>
+        </column>
+        <column name="supplier_shipping_days">
+            <settings>
                 <label translate="true">Shipping Days</label>
-				<editor>
-					<editorType>text</editorType>
-					<validation>
-						<rule name="required-entry" xsi:type="boolean">false</rule>
-					</validation>
-				</editor>
-			</settings>
-		</column>
-		<column name="supplier_feed_url">
-			<settings>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="supplier_feed_url">
+            <settings>
                 <label translate="true">Feed URL</label>
-				<editor>
-					<editorType>text</editorType>
-					<validation>
-						<rule name="required-entry" xsi:type="boolean">false</rule>
-					</validation>
-				</editor>
-			</settings>
-		</column>
-		<column name="supplier_feed_separator">
-			<settings>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="supplier_feed_separator">
+            <settings>
                 <label translate="true">Field Delimiter</label>
-				<editor>
-					<editorType>text</editorType>
-					<validation>
-						<rule name="required-entry" xsi:type="boolean">false</rule>
-					</validation>
-				</editor>
-			</settings>
-		</column>
-		<column name="supplier_feed_sku_field">
-			<settings>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="supplier_feed_sku_field">
+            <settings>
                 <label translate="true">SKU Field</label>
-				<editor>
-					<editorType>text</editorType>
-					<validation>
-						<rule name="required-entry" xsi:type="boolean">false</rule>
-					</validation>
-				</editor>
-			</settings>
-		</column>
-		<column name="supplier_feed_stock_field">
-			<settings>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
+        <column name="supplier_feed_stock_field">
+            <settings>
                 <label translate="true">Stock Field</label>
-				<editor>
-					<editorType>text</editorType>
-					<validation>
-						<rule name="required-entry" xsi:type="boolean">false</rule>
-					</validation>
-				</editor>
-			</settings>
-		</column>
+                <editor>
+                    <editorType>text</editorType>
+                    <validation>
+                        <rule name="required-entry" xsi:type="boolean">false</rule>
+                    </validation>
+                </editor>
+            </settings>
+        </column>
         <column name="supplier_feed_min_stock">
             <settings>
                 <label translate="true">Min Stock</label>
@@ -151,6 +211,33 @@
                 </editor>
             </settings>
         </column>
+        <column name="cost_crawl_enabled" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Cost Crawl</label>
+            </settings>
+        </column>
+        <column name="cost_crawl_last_run_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Last Crawl</label>
+            </settings>
+        </column>
+        <column name="cost_crawl_last_status">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Crawl Status</label>
+            </settings>
+        </column>
+        <column name="cost_crawl_last_message">
+            <settings>
+                <label translate="true">Crawl Message</label>
+            </settings>
+        </column>
         <actionsColumn class="FalconMedia\SupplierInventory\Ui\Component\Listing\Column\SupplierActions" name="actions">
             <settings>
                 <indexField>supplier_id</indexField>
@@ -158,5 +245,5 @@
                 <resizeDefaultWidth>107</resizeDefaultWidth>
             </settings>
         </actionsColumn>
-	</columns>
+    </columns>
 </listing>

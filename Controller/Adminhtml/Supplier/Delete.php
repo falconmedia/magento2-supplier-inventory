@@ -16,6 +16,8 @@ use Magento\Framework\Controller\ResultInterface;
 
 class Delete extends Supplier
 {
+    public const ADMIN_RESOURCE = 'FalconMedia_SupplierInventory::Supplier_delete';
+
     /**
      * Delete action
      *

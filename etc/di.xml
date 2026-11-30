@@ -1,26 +1,127 @@
 <?xml version="1.0" ?>
-<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
-	<preference for="FalconMedia\SupplierInventory\Api\SupplierRepositoryInterface" type="FalconMedia\SupplierInventory\Model\SupplierRepository"/>
-	<preference for="FalconMedia\SupplierInventory\Api\Data\SupplierInterface" type="FalconMedia\SupplierInventory\Model\Data\Supplier"/>
-	<preference for="FalconMedia\SupplierInventory\Api\Data\SupplierSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
-	<virtualType name="FalconMedia\SupplierInventory\Model\ResourceModel\Supplier\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
-		<arguments>
-			<argument name="mainTable" xsi:type="string">falconmedia_supplierinventory_supplier</argument>
-			<argument name="resourceModel" xsi:type="string">FalconMedia\SupplierInventory\Model\ResourceModel\Supplier\Collection</argument>
-		</arguments>
-	</virtualType>
-	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
-		<arguments>
-			<argument name="collections" xsi:type="array">
-				<item name="falconmedia_supplierinventory_supplier_listing_data_source" xsi:type="string">FalconMedia\SupplierInventory\Model\ResourceModel\Supplier\Grid\Collection</item>
-			</argument>
-		</arguments>
-	</type>
-    <type name="Magento\Framework\Console\CommandList">
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="FalconMedia\SupplierInventory\Api\SupplierRepositoryInterface"
+                type="FalconMedia\SupplierInventory\Model\SupplierRepository"/>
+    <preference for="FalconMedia\SupplierInventory\Api\Data\SupplierInterface"
+                type="FalconMedia\SupplierInventory\Model\Data\Supplier"/>
+    <preference for="FalconMedia\SupplierInventory\Api\Data\SupplierSearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+
+    <preference for="FalconMedia\SupplierInventory\Api\ImportRuleRepositoryInterface"
+                type="FalconMedia\SupplierInventory\Model\ImportRuleRepository"/>
+    <preference for="FalconMedia\SupplierInventory\Api\ImportRunRepositoryInterface"
+                type="FalconMedia\SupplierInventory\Model\ImportRunRepository"/>
+    <preference for="FalconMedia\SupplierInventory\Api\ImportReportRepositoryInterface"
+                type="FalconMedia\SupplierInventory\Model\ImportReportRepository"/>
+
+    <preference for="FalconMedia\SupplierInventory\Api\Data\ImportRuleInterface"
+                type="FalconMedia\SupplierInventory\Model\Data\ImportRule"/>
+    <preference for="FalconMedia\SupplierInventory\Api\Data\ImportRunInterface"
+                type="FalconMedia\SupplierInventory\Model\Data\ImportRun"/>
+    <preference for="FalconMedia\SupplierInventory\Api\Data\ImportReportInterface"
+                type="FalconMedia\SupplierInventory\Model\Data\ImportReport"/>
+    <preference for="FalconMedia\SupplierInventory\Api\Data\SupplierPolicyInterface"
+                type="FalconMedia\SupplierInventory\Model\Data\SupplierPolicy"/>
+
+    <preference for="FalconMedia\SupplierInventory\Api\SupplierPolicyResolverInterface"
+                type="FalconMedia\SupplierInventory\Model\SupplierPolicyResolver"/>
+    <preference for="FalconMedia\SupplierInventory\Api\InventoryDecisionEngineInterface"
+                type="FalconMedia\SupplierInventory\Model\Decision\InventoryDecisionEngine"/>
+    <preference for="FalconMedia\SupplierInventory\Api\ImportMetricsInterface"
+                type="FalconMedia\SupplierInventory\Model\Metrics\NullImportMetrics"/>
+
+    <preference for="FalconMedia\SupplierInventory\Api\Data\ImportRuleSearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+    <preference for="FalconMedia\SupplierInventory\Api\Data\ImportRunSearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+    <preference for="FalconMedia\SupplierInventory\Api\Data\ImportReportSearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+
+    <preference for="FalconMedia\SupplierInventory\Api\SupplierFeedReaderInterface"
+                type="FalconMedia\SupplierInventory\Model\Feed\CsvSupplierFeedReader"/>
+    <preference for="FalconMedia\SupplierInventory\Api\MagentoProductDataProviderInterface"
+                type="FalconMedia\SupplierInventory\Model\Product\MagentoProductDataProvider"/>
+
+    <preference for="FalconMedia\SupplierInventory\Model\Adapters\ImportAdapterFactoryInterface"
+                type="FalconMedia\SupplierInventory\Model\Adapters\ArrayAdapterFactory"/>
+    <preference for="Magento\ImportExport\Model\ResourceModel\Import\Data"
+                type="FalconMedia\SupplierInventory\ResourceModel\ImportData"/>
+
+    <type name="FalconMedia\SupplierInventory\Model\ResourceModel\Supplier\Grid\Collection">
         <arguments>
-            <argument name="commands" xsi:type="array">
-                <item name="import_supplierstock" xsi:type="object">FalconMedia\SupplierInventory\Console\Command\ImportCsv</item>
+            <argument name="mainTable" xsi:type="string">falconmedia_supplierinventory_supplier</argument>
+            <argument name="resourceModel" xsi:type="string">
+                FalconMedia\SupplierInventory\Model\ResourceModel\Supplier\Collection
             </argument>
         </arguments>
     </type>
+    <virtualType name="FalconMedia\SupplierInventory\Model\ResourceModel\ImportRun\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">fm_supplier_import_runs</argument>
+            <argument name="resourceModel" xsi:type="string">
+                FalconMedia\SupplierInventory\Model\ResourceModel\ImportRun\Collection
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="FalconMedia\SupplierInventory\Model\ResourceModel\ImportReport\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">fm_supplier_import_reports</argument>
+            <argument name="resourceModel" xsi:type="string">
+                FalconMedia\SupplierInventory\Model\ResourceModel\ImportReport\Collection
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="falconmedia_supplierinventory_supplier_listing_data_source" xsi:type="string">
+                    FalconMedia\SupplierInventory\Model\ResourceModel\Supplier\Grid\Collection
+                </item>
+                <item name="falconmedia_supplierinventory_importrun_listing_data_source" xsi:type="string">
+                    FalconMedia\SupplierInventory\Model\ResourceModel\ImportRun\Grid\Collection
+                </item>
+                <item name="falconmedia_supplierinventory_importreport_listing_data_source" xsi:type="string">
+                    FalconMedia\SupplierInventory\Model\ResourceModel\ImportReport\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Client projects add portal crawlers here: <item name="10_portal" xsi:type="object">...</item> -->
+    <type name="FalconMedia\SupplierInventory\Model\CostCrawl\CrawlerPool">
+        <arguments>
+            <argument name="crawlers" xsi:type="array"/>
+        </arguments>
+    </type>
+    <type name="FalconMedia\SupplierInventory\Console\Command\CostCrawl">
+        <arguments>
+            <argument name="crawlRunner" xsi:type="object">FalconMedia\SupplierInventory\Model\CostCrawl\CrawlRunner\Proxy</argument>
+            <argument name="crawlerPool" xsi:type="object">FalconMedia\SupplierInventory\Model\CostCrawl\CrawlerPool\Proxy</argument>
+            <argument name="supplierRepository" xsi:type="object">FalconMedia\SupplierInventory\Api\SupplierRepositoryInterface\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="FalconMedia\SupplierInventory\Console\Command\RemapLegacySupplierValues">
+        <arguments>
+            <argument name="remapper" xsi:type="object">FalconMedia\SupplierInventory\Model\Supplier\LegacyAttributeValueRemapper\Proxy</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="import_supplierstock" xsi:type="object">
+                    FalconMedia\SupplierInventory\Console\Command\ImportCsv
+                </item>
+                <item name="supplier_cost_crawl" xsi:type="object">
+                    FalconMedia\SupplierInventory\Console\Command\CostCrawl
+                </item>
+                <item name="supplier_remap_legacy_values" xsi:type="object">
+                    FalconMedia\SupplierInventory\Console\Command\RemapLegacySupplierValues
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
 </config>

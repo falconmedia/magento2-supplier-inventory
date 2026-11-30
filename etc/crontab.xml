@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="falconmedia_import">
+        <job name="falconmedia_supplierinventory_import_stock"
+             instance="FalconMedia\SupplierInventory\Cron\ImportSupplierStock" method="execute">
+            <config_path>crontab/falconmedia_import/jobs/falconmedia_supplierinventory_import_stock/schedule/cron_expr</config_path>
+        </job>
+    </group>
+    <group id="falconmedia_cost_crawl">
+        <job name="falconmedia_supplierinventory_cost_crawl"
+             instance="FalconMedia\SupplierInventory\Cron\CrawlCostPrices" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+    </group>
+</config>

@@ -1,10 +1,13 @@
 .admin__menu [data-ui-id^="menu-falconmedia-"] .submenu-group-title span:before,
 .admin__menu [data-ui-id^="menu-magento-"] [data-ui-id^="menu-magento-"] [data-ui-id^="menu-falconmedia-"] span:before {
-    background: url(../images/menu-icon.svg) no-repeat;
-    width: 16px;
-    height: 19px;
+    /* SVG as mask: icon takes the menu text colour, so it contrasts on light and dark admin themes */
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 16'%3E%3Cpath d='M7.5 0 15 3.9v1L7.5 7.4 0 4.9v-1zM0 7l7.5 4.8L15 7v5l-7.5 4L0 12z'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 16'%3E%3Cpath d='M7.5 0 15 3.9v1L7.5 7.4 0 4.9v-1zM0 7l7.5 4.8L15 7v5l-7.5 4L0 12z'/%3E%3C/svg%3E") no-repeat center / contain;
+    width: 20px;
+    height: 20px;
     content: '';
     display: inline-block;
-    margin-right: 12px;
+    margin-right: 8px;
     vertical-align: top;
 }

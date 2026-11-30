@@ -38,7 +38,7 @@ abstract class GenericButton
      * Generate url by route and parameters
      *
      * @param string $route
-     * @param array  $params
+     * @param array $params
      *
      * @return string
      */

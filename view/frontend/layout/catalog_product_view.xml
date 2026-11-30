@@ -1,13 +1,30 @@
 <?xml version="1.0"?>
 <!--
 /**
- * @author Falcon Media
- * @copyright Copyright (c) 2020 Falcon Media (https://www.falconmedia.nl)
- * @package FalconMedia_SupplierInventory
+ * @company   Falcon Media
+ * @author    Henk Valk (henk@falconmedia.nl)
+ * @copyright Copyright (c) 2024 Falcon Media (https://www.falconmedia.nl)
+ * @package   FalconMedia_SupplierInventory
  */
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
-        <referenceBlock name="product.info.options.default" template="FalconMedia_SupplierInventory::product/view/type/default.phtml"/>
+        <referenceBlock name="product.info.stockstatus" remove="true"/>
+
+        <referenceBlock name="product.info">
+            <block class="FalconMedia\SupplierInventory\Block\SupplierStatusBlock"
+                   name="supplier.stock"
+                   template="FalconMedia_SupplierInventory::supplier-stock.phtml"
+            >
+                <arguments>
+                    <argument name="viewModel"
+                              xsi:type="object"
+                    >
+                        FalconMedia\SupplierInventory\ViewModel\SupplierInventoryStatus
+                    </argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
     </body>
 </page>

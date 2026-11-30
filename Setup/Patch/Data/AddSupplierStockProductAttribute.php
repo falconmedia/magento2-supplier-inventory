@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace FalconMedia\SupplierInventory\Setup\Patch\Data;
 
+use Magento\Catalog\Model\Product;
 use Magento\Eav\Model\Entity\Attribute\ScopedAttributeInterface;
 use Magento\Eav\Setup\EavSetup;
 use Magento\Eav\Setup\EavSetupFactory;
@@ -32,14 +33,22 @@ class AddSupplierStockProductAttribute implements DataPatchInterface, PatchRever
      * Constructor
      *
      * @param ModuleDataSetupInterface $moduleDataSetup
-     * @param EavSetupFactory          $eavSetupFactory
+     * @param EavSetupFactory $eavSetupFactory
      */
     public function __construct(
         ModuleDataSetupInterface $moduleDataSetup,
-        EavSetupFactory $eavSetupFactory
+        EavSetupFactory          $eavSetupFactory
     ) {
         $this->moduleDataSetup = $moduleDataSetup;
         $this->eavSetupFactory = $eavSetupFactory;
+    }
+
+    /**
+     * @return array
+     */
+    public static function getDependencies()
+    {
+        return [];
     }
 
     /**
@@ -51,7 +60,7 @@ class AddSupplierStockProductAttribute implements DataPatchInterface, PatchRever
         /** @var EavSetup $eavSetup */
         $eavSetup = $this->eavSetupFactory->create(['setup' => $this->moduleDataSetup]);
         $eavSetup->addAttribute(
-            \Magento\Catalog\Model\Product::ENTITY,
+            Product::ENTITY,
             'supplier_stock',
             [
                 'type' => 'varchar',
@@ -92,7 +101,7 @@ class AddSupplierStockProductAttribute implements DataPatchInterface, PatchRever
         $this->moduleDataSetup->getConnection()->startSetup();
         /** @var EavSetup $eavSetup */
         $eavSetup = $this->eavSetupFactory->create(['setup' => $this->moduleDataSetup]);
-        $eavSetup->removeAttribute(\Magento\Catalog\Model\Product::ENTITY, 'supplier_stock');
+        $eavSetup->removeAttribute(Product::ENTITY, 'supplier_stock');
 
         $this->moduleDataSetup->getConnection()->endSetup();
     }
@@ -101,14 +110,6 @@ class AddSupplierStockProductAttribute implements DataPatchInterface, PatchRever
      * @return array
      */
     public function getAliases()
-    {
-        return [];
-    }
-
-    /**
-     * @return array
-     */
-    public static function getDependencies()
     {
         return [];
     }

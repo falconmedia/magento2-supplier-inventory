@@ -1,0 +1,172 @@
+<?xml version="1.0" ?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+	<argument name="data" xsi:type="array">
+		<item name="js_config" xsi:type="array">
+			<item name="provider" xsi:type="string">falconmedia_supplierinventory_importreport_listing.falconmedia_supplierinventory_importreport_listing_data_source</item>
+		</item>
+	</argument>
+	<settings>
+		<spinner>falconmedia_supplierinventory_importreport_columns</spinner>
+		<deps>
+			<dep>falconmedia_supplierinventory_importreport_listing.falconmedia_supplierinventory_importreport_listing_data_source</dep>
+		</deps>
+	</settings>
+	<dataSource component="Magento_Ui/js/grid/provider" name="falconmedia_supplierinventory_importreport_listing_data_source">
+		<settings>
+			<updateUrl path="mui/index/render"/>
+			<filterUrlParams>
+				<param name="run_id">*</param>
+			</filterUrlParams>
+			<storageConfig>
+				<param name="indexField" xsi:type="string">entity_id</param>
+			</storageConfig>
+		</settings>
+		<aclResource>FalconMedia_SupplierInventory::import_report_view</aclResource>
+		<dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider" name="falconmedia_supplierinventory_importreport_listing_data_source">
+			<settings>
+				<requestFieldName>entity_id</requestFieldName>
+				<primaryFieldName>entity_id</primaryFieldName>
+			</settings>
+		</dataProvider>
+	</dataSource>
+	<listingToolbar name="listing_top">
+		<settings>
+			<sticky>true</sticky>
+		</settings>
+		<bookmark name="bookmarks"/>
+		<columnsControls name="columns_controls"/>
+		<filters name="listing_filters"/>
+		<paging name="listing_paging"/>
+	</listingToolbar>
+	<columns name="falconmedia_supplierinventory_importreport_columns">
+		<column name="entity_id">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Report ID</label>
+				<sorting>desc</sorting>
+			</settings>
+		</column>
+		<column name="run_id">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Run ID</label>
+			</settings>
+		</column>
+		<column name="supplier_id">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Supplier ID</label>
+			</settings>
+		</column>
+		<column name="supplier_name">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Supplier</label>
+			</settings>
+		</column>
+		<column name="product_id">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Product ID</label>
+			</settings>
+		</column>
+		<column name="sku">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">SKU</label>
+			</settings>
+		</column>
+		<column name="status">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Status</label>
+			</settings>
+		</column>
+		<column name="store_qty">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Store qty</label>
+			</settings>
+		</column>
+		<column name="supplier_qty">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Supplier qty</label>
+			</settings>
+		</column>
+		<column name="is_skipped">
+			<settings>
+				<filter>select</filter>
+				<options class="Magento\Config\Model\Config\Source\Yesno"/>
+				<label translate="true">Skipped</label>
+			</settings>
+		</column>
+		<column name="is_error">
+			<settings>
+				<filter>select</filter>
+				<options class="Magento\Config\Model\Config\Source\Yesno"/>
+				<label translate="true">Error</label>
+			</settings>
+		</column>
+		<column name="is_warning">
+			<settings>
+				<filter>select</filter>
+				<options class="Magento\Config\Model\Config\Source\Yesno"/>
+				<label translate="true">Warning</label>
+			</settings>
+		</column>
+		<column name="is_missing">
+			<settings>
+				<filter>select</filter>
+				<options class="Magento\Config\Model\Config\Source\Yesno"/>
+				<label translate="true">Missing</label>
+			</settings>
+		</column>
+		<column name="decision_code">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Decision</label>
+			</settings>
+		</column>
+		<column name="action_code">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Action</label>
+			</settings>
+		</column>
+		<column name="information">
+			<settings>
+				<filter>text</filter>
+				<label translate="true">Information</label>
+			</settings>
+		</column>
+		<column name="timestamp_last_ran" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+			<settings>
+				<filter>dateRange</filter>
+				<dataType>date</dataType>
+				<label translate="true">Last ran</label>
+			</settings>
+		</column>
+		<column name="timestamp_last_update" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+			<settings>
+				<filter>dateRange</filter>
+				<dataType>date</dataType>
+				<label translate="true">Last update</label>
+			</settings>
+		</column>
+		<column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+			<settings>
+				<filter>dateRange</filter>
+				<dataType>date</dataType>
+				<label translate="true">Created</label>
+			</settings>
+		</column>
+		<column name="updated_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+			<settings>
+				<filter>dateRange</filter>
+				<dataType>date</dataType>
+				<label translate="true">Updated</label>
+			</settings>
+		</column>
+	</columns>
+</listing>

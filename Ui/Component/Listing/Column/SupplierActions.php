@@ -16,26 +16,27 @@ use Magento\Ui\Component\Listing\Columns\Column;
 
 class SupplierActions extends Column
 {
-    public const URL_PATH_DETAILS = 'falconmedia_supplierinventory/supplier/details',
-        URL_PATH_EDIT             = 'falconmedia_supplierinventory/supplier/edit',
-        URL_PATH_DELETE           = 'falconmedia_supplierinventory/supplier/delete';
+    public const
+        URL_PATH_DETAILS = 'falconmedia_supplierinventory/supplier/details',
+        URL_PATH_EDIT    = 'falconmedia_supplierinventory/supplier/edit',
+        URL_PATH_DELETE  = 'falconmedia_supplierinventory/supplier/delete';
 
-    /** @var UrlInterface  */
+    /** @var UrlInterface */
     protected $urlBuilder;
 
     /**
-     * @param ContextInterface   $context
+     * @param ContextInterface $context
      * @param UiComponentFactory $uiComponentFactory
-     * @param UrlInterface       $urlBuilder
-     * @param array              $components
-     * @param array              $data
+     * @param UrlInterface $urlBuilder
+     * @param array $components
+     * @param array $data
      */
     public function __construct(
-        ContextInterface $context,
+        ContextInterface   $context,
         UiComponentFactory $uiComponentFactory,
-        UrlInterface $urlBuilder,
-        array $components = [],
-        array $data = []
+        UrlInterface       $urlBuilder,
+        array              $components = [],
+        array              $data = []
     ) {
         $this->urlBuilder = $urlBuilder;
         parent::__construct($context, $uiComponentFactory, $components, $data);

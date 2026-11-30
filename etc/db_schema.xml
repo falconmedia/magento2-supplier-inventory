@@ -1,16 +1,207 @@
 <?xml version="1.0" ?>
-<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
-	<table comment="falconmedia_supplierinventory_supplier Table" engine="innodb" name="falconmedia_supplierinventory_supplier" resource="default">
-		<column comment="Entity Id" identity="true" name="supplier_id" nullable="false" padding="6" unsigned="true" xsi:type="smallint"/>
-		<constraint referenceId="PRIMARY" xsi:type="primary">
-			<column name="supplier_id"/>
-		</constraint>
-		<column length="255" name="supplier_name" nullable="false" xsi:type="varchar"/>
-		<column length="255" name="supplier_shipping_days" nullable="false" xsi:type="varchar"/>
-		<column name="supplier_feed_url" nullable="false" xsi:type="text"/>
-		<column length="255" name="supplier_feed_separator" nullable="false" xsi:type="varchar"/>
-		<column length="255" name="supplier_feed_sku_field" nullable="false" xsi:type="varchar"/>
-		<column length="255" name="supplier_feed_stock_field" nullable="false" xsi:type="varchar"/>
-		<column length="255" name="supplier_feed_min_stock" nullable="false" xsi:type="varchar"/>
-	</table>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table comment="falconmedia_supplierinventory_supplier Table" engine="innodb"
+           name="falconmedia_supplierinventory_supplier" resource="default">
+        <column comment="Entity Id" identity="true" name="supplier_id" nullable="false" padding="6" unsigned="true"
+                xsi:type="smallint"/>
+        <constraint referenceId="PRIMARY" xsi:type="primary">
+            <column name="supplier_id"/>
+        </constraint>
+        <column comment="Include supplier in cron imports" default="0" name="include_in_cron" nullable="false"
+                unsigned="true" xsi:type="smallint"/>
+        <column length="255" name="supplier_name" nullable="false" xsi:type="varchar"/>
+        <column length="255" name="supplier_shipping_days" nullable="false" xsi:type="varchar"/>
+        <column name="supplier_feed_url" nullable="false" xsi:type="text"/>
+        <column length="255" name="supplier_feed_separator" nullable="false" xsi:type="varchar"/>
+        <column length="255" name="supplier_feed_sku_field" nullable="false" xsi:type="varchar"/>
+        <column length="255" name="supplier_feed_stock_field" nullable="false" xsi:type="varchar"/>
+        <column length="255" name="supplier_feed_min_stock" nullable="false" xsi:type="varchar"/>
+        <column comment="Supplier Portal URL" name="supplier_portal_url" nullable="true" xsi:type="text"/>
+        <column comment="Supplier Portal Username" length="255" name="supplier_portal_username" nullable="true"
+                xsi:type="varchar"/>
+        <column comment="Supplier Portal Password (encrypted)" name="supplier_portal_password" nullable="true"
+                xsi:type="text"/>
+        <column comment="Cost Crawl Enabled" default="0" name="cost_crawl_enabled" nullable="false" unsigned="true"
+                xsi:type="smallint"/>
+        <column comment="Cost Crawl Cron Expression" length="64" name="cost_crawl_cron_expr" nullable="true"
+                xsi:type="varchar"/>
+        <column comment="Cost Crawl Run Requested" default="0" name="cost_crawl_run_requested" nullable="false"
+                unsigned="true" xsi:type="smallint"/>
+        <column comment="Cost Crawl Last Run At" name="cost_crawl_last_run_at" nullable="true" xsi:type="timestamp"/>
+        <column comment="Cost Crawl Last Status" length="32" name="cost_crawl_last_status" nullable="true"
+                xsi:type="varchar"/>
+        <column comment="Cost Crawl Last Message" name="cost_crawl_last_message" nullable="true" xsi:type="text"/>
+    </table>
+
+    <table comment="FM Supplier Import Rules" engine="innodb" name="fm_supplier_import_rules" resource="default">
+        <column comment="Entity Id" identity="true" name="entity_id" nullable="false" unsigned="true" xsi:type="int"/>
+        <constraint referenceId="PRIMARY" xsi:type="primary">
+            <column name="entity_id"/>
+        </constraint>
+
+        <column comment="Supplier Id" name="supplier_id" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <constraint referenceId="FM_SUPPLIER_IMPORT_RULES_SUPPLIER_ID_UQ" xsi:type="unique">
+            <column name="supplier_id"/>
+        </constraint>
+
+        <column comment="Conflict Supplier Policy" length="64" name="conflict_supplier_policy" nullable="false" xsi:type="varchar"/>
+        <column comment="Local Stock Behavior" length="64" name="local_stock_behavior" nullable="false" xsi:type="varchar"/>
+        <column comment="Unchanged Status Supplier Stock Policy" length="64" name="unchanged_status_supplier_stock_policy" nullable="false" xsi:type="varchar"/>
+
+        <column comment="Supplier Available Backorders" default="0" name="supplier_available_backorders" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <column comment="Out of Stock Backorders" default="0" name="out_of_stock_backorders" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <column comment="Is Active" default="1" name="is_active" nullable="false" unsigned="true" xsi:type="smallint"/>
+
+        <column comment="Created At" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" xsi:type="timestamp"/>
+        <column comment="Updated At" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" xsi:type="timestamp"/>
+
+        <index referenceId="FM_SUPPLIER_IMPORT_RULES_IS_ACTIVE_IDX">
+            <column name="is_active"/>
+        </index>
+    </table>
+
+    <table comment="FM Supplier Import Runs" engine="innodb" name="fm_supplier_import_runs" resource="default">
+        <column comment="Entity Id" identity="true" name="entity_id" nullable="false" unsigned="true" xsi:type="int"/>
+        <constraint referenceId="PRIMARY" xsi:type="primary">
+            <column name="entity_id"/>
+        </constraint>
+
+        <column comment="Supplier Id" name="supplier_id" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <column comment="Supplier Name" length="255" name="supplier_name" nullable="false" xsi:type="varchar"/>
+
+        <column comment="Started At" name="started_at" nullable="false" xsi:type="timestamp"/>
+        <column comment="Finished At" name="finished_at" nullable="true" xsi:type="timestamp"/>
+        <column comment="Duration Seconds" name="duration_seconds" nullable="true" unsigned="true" xsi:type="int"/>
+        <column comment="Status" length="64" name="status" nullable="false" xsi:type="varchar"/>
+
+        <column comment="Total Feed Rows" default="0" name="total_feed_rows" nullable="false" unsigned="true" xsi:type="int"/>
+        <column comment="Matched Rows" default="0" name="matched_rows" nullable="false" unsigned="true" xsi:type="int"/>
+        <column comment="Updated Rows" default="0" name="updated_rows" nullable="false" unsigned="true" xsi:type="int"/>
+        <column comment="Skipped Rows" default="0" name="skipped_rows" nullable="false" unsigned="true" xsi:type="int"/>
+        <column comment="Warning Rows" default="0" name="warning_rows" nullable="false" unsigned="true" xsi:type="int"/>
+        <column comment="Missing Rows" default="0" name="missing_rows" nullable="false" unsigned="true" xsi:type="int"/>
+        <column comment="Error Rows" default="0" name="error_rows" nullable="false" unsigned="true" xsi:type="int"/>
+
+        <column comment="Created At" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" xsi:type="timestamp"/>
+        <column comment="Updated At" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" xsi:type="timestamp"/>
+
+        <index referenceId="FM_SUPPLIER_IMPORT_RUNS_SUPPLIER_ID_IDX">
+            <column name="supplier_id"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_RUNS_STARTED_AT_IDX">
+            <column name="started_at"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_RUNS_FINISHED_AT_IDX">
+            <column name="finished_at"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_RUNS_STATUS_IDX">
+            <column name="status"/>
+        </index>
+    </table>
+
+    <table comment="FM Supplier Import Reports" engine="innodb" name="fm_supplier_import_reports" resource="default">
+        <column comment="Entity Id" identity="true" name="entity_id" nullable="false" unsigned="true" xsi:type="int"/>
+        <constraint referenceId="PRIMARY" xsi:type="primary">
+            <column name="entity_id"/>
+        </constraint>
+
+        <column comment="Run Id" name="run_id" nullable="false" unsigned="true" xsi:type="int"/>
+        <column comment="Supplier Id" name="supplier_id" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <column comment="Supplier Name" length="255" name="supplier_name" nullable="false" xsi:type="varchar"/>
+        <column comment="Product Id" name="product_id" nullable="true" unsigned="true" xsi:type="int"/>
+        <column comment="SKU" length="64" name="sku" nullable="false" xsi:type="varchar"/>
+
+        <column comment="Status" length="64" name="status" nullable="false" xsi:type="varchar"/>
+        <column comment="Store Qty" name="store_qty" nullable="true" xsi:type="decimal" precision="12" scale="4"/>
+        <column comment="Supplier Qty" name="supplier_qty" nullable="true" xsi:type="decimal" precision="12" scale="4"/>
+
+        <column comment="Is Skipped" default="0" name="is_skipped" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <column comment="Is Error" default="0" name="is_error" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <column comment="Is Warning" default="0" name="is_warning" nullable="false" unsigned="true" xsi:type="smallint"/>
+        <column comment="Is Missing" default="0" name="is_missing" nullable="false" unsigned="true" xsi:type="smallint"/>
+
+        <column comment="Decision Code" length="64" name="decision_code" nullable="true" xsi:type="varchar"/>
+        <column comment="Action Code" length="64" name="action_code" nullable="true" xsi:type="varchar"/>
+
+        <column comment="Information" name="information" nullable="true" xsi:type="text"/>
+        <column comment="Timestamp Last Ran" name="timestamp_last_ran" nullable="true" xsi:type="timestamp"/>
+        <column comment="Timestamp Last Update" name="timestamp_last_update" nullable="true" xsi:type="timestamp"/>
+
+        <column comment="Created At" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" xsi:type="timestamp"/>
+        <column comment="Updated At" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" xsi:type="timestamp"/>
+
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_RUN_ID_IDX">
+            <column name="run_id"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_SUPPLIER_ID_IDX">
+            <column name="supplier_id"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_SKU_IDX">
+            <column name="sku"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_STATUS_IDX">
+            <column name="status"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_IS_SKIPPED_IDX">
+            <column name="is_skipped"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_IS_ERROR_IDX">
+            <column name="is_error"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_IS_WARNING_IDX">
+            <column name="is_warning"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_IS_MISSING_IDX">
+            <column name="is_missing"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_DECISION_CODE_IDX">
+            <column name="decision_code"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_ACTION_CODE_IDX">
+            <column name="action_code"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_TIMESTAMP_LAST_RAN_IDX">
+            <column name="timestamp_last_ran"/>
+        </index>
+        <index referenceId="FM_SUPPLIER_IMPORT_REPORTS_TIMESTAMP_LAST_UPDATE_IDX">
+            <column name="timestamp_last_update"/>
+        </index>
+    </table>
+
+    <table name="quote" resource="checkout">
+        <column xsi:type="varchar" name="delivery_time_label" nullable="true" length="64"
+                comment="Delivery Time Label"/>
+        <column xsi:type="smallint" name="delivery_days_min" unsigned="true" nullable="true"
+                comment="Delivery Days Min"/>
+        <column xsi:type="smallint" name="delivery_days_max" unsigned="true" nullable="true"
+                comment="Delivery Days Max"/>
+    </table>
+
+    <table name="quote_item" resource="checkout">
+        <column xsi:type="varchar" name="delivery_time_label" nullable="true" length="64"
+                comment="Delivery Time Label"/>
+        <column xsi:type="smallint" name="delivery_days_min" unsigned="true" nullable="true"
+                comment="Delivery Days Min"/>
+        <column xsi:type="smallint" name="delivery_days_max" unsigned="true" nullable="true"
+                comment="Delivery Days Max"/>
+    </table>
+
+    <table name="sales_order" resource="sales">
+        <column xsi:type="varchar" name="delivery_time_label" nullable="true" length="64"
+                comment="Delivery Time Label"/>
+        <column xsi:type="smallint" name="delivery_days_min" unsigned="true" nullable="true"
+                comment="Delivery Days Min"/>
+        <column xsi:type="smallint" name="delivery_days_max" unsigned="true" nullable="true"
+                comment="Delivery Days Max"/>
+    </table>
+
+    <table name="sales_order_item" resource="sales">
+        <column xsi:type="varchar" name="delivery_time_label" nullable="true" length="64"
+                comment="Delivery Time Label"/>
+        <column xsi:type="smallint" name="delivery_days_min" unsigned="true" nullable="true"
+                comment="Delivery Days Min"/>
+        <column xsi:type="smallint" name="delivery_days_max" unsigned="true" nullable="true"
+                comment="Delivery Days Max"/>
+    </table>
 </schema>

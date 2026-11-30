@@ -1,0 +1,91 @@
+<?php
+
+/**
+ * @company   Falcon Media
+ * @author    Henk Valk (henk@falconmedia.nl)
+ * @copyright Copyright (c) 2024 Falcon Media (https://www.falconmedia.nl)
+ * @package   FalconMedia_SupplierInventory
+ */
+
+declare(strict_types=1);
+
+/**
+ * Category view template
+ *
+ * @var $block Configurable
+ * @var $escaper Escaper
+ */
+
+use Magento\ConfigurableProduct\Block\Product\View\Type\Configurable;
+use Magento\Framework\Escaper;
+
+
+$_product    = $block->getProduct();
+$_attributes = $block->decorateArray($block->getAllowAttributes());
+?>
+<?php if ($_product->isSaleable() && count($_attributes)) :?>
+    <?php foreach ($_attributes as $_attribute) : ?>
+        <div class="select field configurable required">
+            <label class="label" for="attribute<?= $escaper->escapeHtmlAttr($_attribute->getAttributeId()); ?>">
+                <span><?= $escaper->escapeHtml($_attribute->getProductAttribute()->getStoreLabel()); ?></span>
+            </label>
+            <select name="super_attribute[<?= $escaper->escapeHtmlAttr($_attribute->getAttributeId()) ?>]"
+                    data-selector="super_attribute[<?= $escaper->escapeHtmlAttr($_attribute->getAttributeId()) ?>]"
+                    data-validate="{required:true}"
+                    id="attribute<?= $escaper->escapeHtmlAttr($_attribute->getAttributeId()) ?>"
+                    class="select__field select__field--super_attribute super-attribute-select">
+                <option value="" class="choose"><?= $escaper->escapeHtml(__('Choose an Option...')); ?></option>
+            </select>
+        </div>
+    <?php endforeach; ?>
+    <input type="hidden" id="stockstatus_url" name="stockstatus_url" value="<?= $escaper->escapeUrl($block->getUrl('supplierinventory/inventorystatus/index')); ?>"/>
+    <script type="text/x-magento-init">
+        {
+            "#product_addtocart_form": {
+                "configurable": {
+                    "spConfig": <?= /* @noEscape */ $block->getJsonConfig() ?>,
+                    "gallerySwitchStrategy": "<?= $escaper->escapeJs($block->getVar(
+            'gallery_switch_strategy',
+            'Magento_ConfigurableProduct'
+        ) ?: 'replace'); ?>"
+                }
+            },
+            "*" : {
+                "Magento_ConfigurableProduct/js/catalog-add-to-cart": {}
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        require([
+            "jquery",
+            "jquery/ui"
+        ], function (jQuery) {
+            jQuery(document).ready(function(){
+                jQuery(".super-attribute-select").change(function() {
+                    setTimeout(function(){ updateCustomStock() }, 100);
+                    setTimeout(function(){ showStock() }, 100);
+                });
+            });
+            function showStock()
+            {
+                document.getElementById("configurable-stock").classList.remove('hidden');
+            }
+            function updateCustomStock()
+            {
+                var productId=jQuery("input[name=selected_configurable_option]").val();
+                jQuery.ajax({
+                    url: jQuery('#stockstatus_url').val(),
+                    type: 'post',
+                    data: {product_id:productId},
+                    success: function (data) {
+                        if(data.success == 'true'){
+                            jQuery('.custom__stock_status').html(data.response);
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+<?php endif;?>
+

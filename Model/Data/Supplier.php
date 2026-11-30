@@ -12,7 +12,6 @@ namespace FalconMedia\SupplierInventory\Model\Data;
 use FalconMedia\SupplierInventory\Api\Data\SupplierExtensionInterface;
 use FalconMedia\SupplierInventory\Api\Data\SupplierInterface;
 use Magento\Framework\Api\AbstractExtensibleObject;
-use Magento\Framework\Api\ExtensionAttributesInterface;
 
 class Supplier extends AbstractExtensibleObject implements SupplierInterface
 {
@@ -21,7 +20,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierId()
+    public function getSupplierId(): ?string
     {
         return $this->_get(self::SUPPLIER_ID);
     }
@@ -33,9 +32,33 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierId($supplierId)
+    public function setSupplierId($supplierId): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_ID, $supplierId);
+    }
+
+    /**
+     * Get include_in_cron
+     *
+     * @return int|null
+     */
+    public function getIncludeInCron(): ?int
+    {
+        $value = $this->_get(self::INCLUDE_IN_CRON);
+
+        return $value === null ? null : (int)$value;
+    }
+
+    /**
+     * Set include_in_cron
+     *
+     * @param int $includeInCron
+     *
+     * @return SupplierInterface
+     */
+    public function setIncludeInCron($includeInCron): SupplierInterface
+    {
+        return $this->setData(self::INCLUDE_IN_CRON, (int)$includeInCron);
     }
 
     /**
@@ -43,7 +66,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierName()
+    public function getSupplierName(): ?string
     {
         return $this->_get(self::SUPPLIER_NAME);
     }
@@ -55,7 +78,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierName($supplierName)
+    public function setSupplierName($supplierName): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_NAME, $supplierName);
     }
@@ -63,9 +86,9 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
     /**
      * Retrieve existing extension attributes object or create a new one.
      *
-     * @return \FalconMedia\SupplierInventory\Api\Data\SupplierExtensionInterface|null
+     * @return SupplierExtensionInterface|null
      */
-    public function getExtensionAttributes()
+    public function getExtensionAttributes(): ?SupplierExtensionInterface
     {
         return $this->_getExtensionAttributes();
     }
@@ -73,7 +96,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
     /**
      * Set an extension attributes object.
      *
-     * @param \FalconMedia\SupplierInventory\Api\Data\SupplierExtensionInterface $extensionAttributes
+     * @param SupplierExtensionInterface $extensionAttributes
      *
      * @return $this
      */
@@ -87,7 +110,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierShippingDays()
+    public function getSupplierShippingDays(): ?string
     {
         return $this->_get(self::SUPPLIER_SHIPPING_DAYS);
     }
@@ -99,7 +122,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierShippingDays($supplierShippingDays)
+    public function setSupplierShippingDays($supplierShippingDays): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_SHIPPING_DAYS, $supplierShippingDays);
     }
@@ -109,7 +132,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierFeedUrl()
+    public function getSupplierFeedUrl(): ?string
     {
         return $this->_get(self::SUPPLIER_FEED_URL);
     }
@@ -121,7 +144,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierFeedUrl($supplierFeedUrl)
+    public function setSupplierFeedUrl($supplierFeedUrl): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_FEED_URL, $supplierFeedUrl);
     }
@@ -131,7 +154,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierFeedSeparator()
+    public function getSupplierFeedSeparator(): ?string
     {
         return $this->_get(self::SUPPLIER_FEED_SEPARATOR);
     }
@@ -143,7 +166,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierFeedSeparator($supplierFeedSeparator)
+    public function setSupplierFeedSeparator($supplierFeedSeparator): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_FEED_SEPARATOR, $supplierFeedSeparator);
     }
@@ -153,7 +176,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierFeedSkuField()
+    public function getSupplierFeedSkuField(): ?string
     {
         return $this->_get(self::SUPPLIER_FEED_SKU_FIELD);
     }
@@ -165,7 +188,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierFeedSkuField($supplierFeedSkuField)
+    public function setSupplierFeedSkuField($supplierFeedSkuField): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_FEED_SKU_FIELD, $supplierFeedSkuField);
     }
@@ -175,7 +198,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierFeedStockField()
+    public function getSupplierFeedStockField(): ?string
     {
         return $this->_get(self::SUPPLIER_FEED_STOCK_FIELD);
     }
@@ -187,7 +210,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierFeedStockField($supplierFeedStockField)
+    public function setSupplierFeedStockField($supplierFeedStockField): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_FEED_STOCK_FIELD, $supplierFeedStockField);
     }
@@ -197,7 +220,7 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return string|null
      */
-    public function getSupplierFeedMinStock()
+    public function getSupplierFeedMinStock(): ?string
     {
         return $this->_get(self::SUPPLIER_FEED_MIN_STOCK);
     }
@@ -209,8 +232,52 @@ class Supplier extends AbstractExtensibleObject implements SupplierInterface
      *
      * @return SupplierInterface
      */
-    public function setSupplierFeedMinStock($supplierFeedMinStock)
+    public function setSupplierFeedMinStock($supplierFeedMinStock): SupplierInterface
     {
         return $this->setData(self::SUPPLIER_FEED_MIN_STOCK, $supplierFeedMinStock);
+    }
+
+    /**
+     * Get supplier_portal_url
+     *
+     * @return string|null
+     */
+    public function getSupplierPortalUrl(): ?string
+    {
+        return $this->_get(self::SUPPLIER_PORTAL_URL);
+    }
+
+    /**
+     * Set supplier_portal_url
+     *
+     * @param string|null $supplierPortalUrl
+     *
+     * @return SupplierInterface
+     */
+    public function setSupplierPortalUrl($supplierPortalUrl): SupplierInterface
+    {
+        return $this->setData(self::SUPPLIER_PORTAL_URL, $supplierPortalUrl);
+    }
+
+    /**
+     * Get supplier_portal_username
+     *
+     * @return string|null
+     */
+    public function getSupplierPortalUsername(): ?string
+    {
+        return $this->_get(self::SUPPLIER_PORTAL_USERNAME);
+    }
+
+    /**
+     * Set supplier_portal_username
+     *
+     * @param string|null $supplierPortalUsername
+     *
+     * @return SupplierInterface
+     */
+    public function setSupplierPortalUsername($supplierPortalUsername): SupplierInterface
+    {
+        return $this->setData(self::SUPPLIER_PORTAL_USERNAME, $supplierPortalUsername);
     }
 }

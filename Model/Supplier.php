@@ -30,25 +30,25 @@ class Supplier extends AbstractModel
     protected $_eventPrefix = 'falconmedia_supplierinventory_supplier';
 
     /**
-     * @param Context                  $context
-     * @param Registry                 $registry
+     * @param Context $context
+     * @param Registry $registry
      * @param SupplierInterfaceFactory $supplierDataFactory
-     * @param DataObjectHelper         $dataObjectHelper
-     * @param ResourceModel\Supplier   $resource
-     * @param Collection               $resourceCollection
-     * @param array                    $data
+     * @param DataObjectHelper $dataObjectHelper
+     * @param ResourceModel\Supplier $resource
+     * @param Collection $resourceCollection
+     * @param array $data
      */
     public function __construct(
-        Context $context,
-        Registry $registry,
+        Context                  $context,
+        Registry                 $registry,
         SupplierInterfaceFactory $supplierDataFactory,
-        DataObjectHelper $dataObjectHelper,
-        ResourceModel\Supplier $resource,
-        Collection $resourceCollection,
-        array $data = []
+        DataObjectHelper         $dataObjectHelper,
+        ResourceModel\Supplier   $resource,
+        Collection               $resourceCollection,
+        array                    $data = []
     ) {
         $this->supplierDataFactory = $supplierDataFactory;
-        $this->dataObjectHelper    = $dataObjectHelper;
+        $this->dataObjectHelper = $dataObjectHelper;
         parent::__construct($context, $registry, $resource, $resourceCollection, $data);
     }
 

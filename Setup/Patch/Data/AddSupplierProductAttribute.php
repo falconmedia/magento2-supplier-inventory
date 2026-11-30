@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace FalconMedia\SupplierInventory\Setup\Patch\Data;
 
+use FalconMedia\SupplierInventory\Model\Product\Attribute\Source\Supplier;
+use Magento\Catalog\Model\Product;
 use Magento\Eav\Model\Entity\Attribute\ScopedAttributeInterface;
 use Magento\Eav\Setup\EavSetup;
 use Magento\Eav\Setup\EavSetupFactory;
@@ -32,14 +34,22 @@ class AddSupplierProductAttribute implements DataPatchInterface, PatchRevertable
      * Constructor
      *
      * @param ModuleDataSetupInterface $moduleDataSetup
-     * @param EavSetupFactory          $eavSetupFactory
+     * @param EavSetupFactory $eavSetupFactory
      */
     public function __construct(
         ModuleDataSetupInterface $moduleDataSetup,
-        EavSetupFactory $eavSetupFactory
+        EavSetupFactory          $eavSetupFactory
     ) {
         $this->moduleDataSetup = $moduleDataSetup;
         $this->eavSetupFactory = $eavSetupFactory;
+    }
+
+    /**
+     * @return array
+     */
+    public static function getDependencies()
+    {
+        return [];
     }
 
     /**
@@ -51,13 +61,13 @@ class AddSupplierProductAttribute implements DataPatchInterface, PatchRevertable
         /** @var EavSetup $eavSetup */
         $eavSetup = $this->eavSetupFactory->create(['setup' => $this->moduleDataSetup]);
         $eavSetup->addAttribute(
-            \Magento\Catalog\Model\Product::ENTITY,
+            Product::ENTITY,
             'supplier',
             [
                 'type' => 'int',
                 'label' => 'Supplier',
                 'input' => 'select',
-                'source' => \FalconMedia\SupplierInventory\Model\Product\Attribute\Source\Supplier::class,
+                'source' => Supplier::class,
                 'frontend' => '',
                 'required' => false,
                 'backend' => '',
@@ -92,7 +102,7 @@ class AddSupplierProductAttribute implements DataPatchInterface, PatchRevertable
         $this->moduleDataSetup->getConnection()->startSetup();
         /** @var EavSetup $eavSetup */
         $eavSetup = $this->eavSetupFactory->create(['setup' => $this->moduleDataSetup]);
-        $eavSetup->removeAttribute(\Magento\Catalog\Model\Product::ENTITY, 'supplier');
+        $eavSetup->removeAttribute(Product::ENTITY, 'supplier');
 
         $this->moduleDataSetup->getConnection()->endSetup();
     }
@@ -101,14 +111,6 @@ class AddSupplierProductAttribute implements DataPatchInterface, PatchRevertable
      * @return array
      */
     public function getAliases()
-    {
-        return [];
-    }
-
-    /**
-     * @return array
-     */
-    public static function getDependencies()
     {
         return [];
     }

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @company   Falcon Media
+ * @author    Henk Valk (henk@falconmedia.nl)
+ * @copyright Copyright (c) 2024 Falcon Media (https://www.falconmedia.nl)
+ * @package   FalconMedia_SupplierInventory
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+>
+    <body>
+        <referenceBlock name="product.info.options.wrapper">
+<!--            <referenceBlock name="options_configurable"-->
+<!--                            template="FalconMedia_SupplierInventory::hyva/configurable.phtml"-->
+<!--            />-->
+        </referenceBlock>
+    </body>
+</page>

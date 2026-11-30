@@ -16,14 +16,13 @@ class Index extends Template
     /**
      * Constructor
      *
-     * @param Context  $context
+     * @param Context $context
      * @param array $data
      */
     public function __construct(
         Context $context,
-        array $data = []
+        array   $data = []
     ) {
         parent::__construct($context, $data);
     }
 }
-

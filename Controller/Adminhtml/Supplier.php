@@ -16,17 +16,19 @@ use Magento\Framework\Registry;
 
 abstract class Supplier extends Action
 {
-    public const ADMIN_RESOURCE = 'FalconMedia_SupplierInventory::top_level';
+    public const ADMIN_RESOURCE = 'FalconMedia_SupplierInventory::Supplier';
+
+    private const MENU_ID = 'FalconMedia_SupplierInventory::falconmedia_supplierinventory_supplier';
 
     /** @var Registry */
     protected $coreRegistry;
 
     /**
-     * @param Context  $context
+     * @param Context $context
      * @param Registry $coreRegistry
      */
     public function __construct(
-        Context $context,
+        Context  $context,
         Registry $coreRegistry
     ) {
         $this->coreRegistry = $coreRegistry;
@@ -36,13 +38,13 @@ abstract class Supplier extends Action
     /**
      * Init page
      *
-     * @param  Page $resultPage
+     * @param Page $resultPage
      *
      * @return Page
      */
     public function initPage($resultPage)
     {
-        $resultPage->setActiveMenu(self::ADMIN_RESOURCE)
+        $resultPage->setActiveMenu(self::MENU_ID)
             ->addBreadcrumb(
                 __('FalconMedia'),
                 __('FalconMedia')

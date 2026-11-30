@@ -1,62 +1,76 @@
 <?php
+
 /**
  * Copyright © Falcon Media All rights reserved.
  * See COPYING.txt for license details.
  */
+
 declare(strict_types=1);
 
 namespace FalconMedia\SupplierInventory\Api;
 
+use FalconMedia\SupplierInventory\Api\Data\SupplierInterface;
+use FalconMedia\SupplierInventory\Api\Data\SupplierSearchResultsInterface;
 use Magento\Framework\Api\SearchCriteriaInterface;
+use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Exception\NoSuchEntityException;
 
 interface SupplierRepositoryInterface
 {
-
     /**
      * Save Supplier
-     * @param \FalconMedia\SupplierInventory\Api\Data\SupplierInterface $supplier
-     * @return \FalconMedia\SupplierInventory\Api\Data\SupplierInterface
-     * @throws \Magento\Framework\Exception\LocalizedException
+     *
+     * @param SupplierInterface $supplier
+     *
+     * @return SupplierInterface
+     * @throws LocalizedException
      */
     public function save(
-        \FalconMedia\SupplierInventory\Api\Data\SupplierInterface $supplier
+        SupplierInterface $supplier
     );
 
     /**
      * Retrieve Supplier
+     *
      * @param string $supplierId
-     * @return \FalconMedia\SupplierInventory\Api\Data\SupplierInterface
-     * @throws \Magento\Framework\Exception\LocalizedException
+     *
+     * @return SupplierInterface
+     * @throws LocalizedException
      */
     public function get($supplierId);
 
     /**
      * Retrieve Supplier matching the specified criteria.
-     * @param \Magento\Framework\Api\SearchCriteriaInterface $searchCriteria
-     * @return \FalconMedia\SupplierInventory\Api\Data\SupplierSearchResultsInterface
-     * @throws \Magento\Framework\Exception\LocalizedException
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     *
+     * @return SupplierSearchResultsInterface
+     * @throws LocalizedException
      */
     public function getList(
-        \Magento\Framework\Api\SearchCriteriaInterface $searchCriteria
+        SearchCriteriaInterface $searchCriteria
     );
 
     /**
      * Delete Supplier
-     * @param \FalconMedia\SupplierInventory\Api\Data\SupplierInterface $supplier
+     *
+     * @param SupplierInterface $supplier
+     *
      * @return bool true on success
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws LocalizedException
      */
     public function delete(
-        \FalconMedia\SupplierInventory\Api\Data\SupplierInterface $supplier
+        SupplierInterface $supplier
     );
 
     /**
      * Delete Supplier by ID
+     *
      * @param string $supplierId
+     *
      * @return bool true on success
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
-     * @throws \Magento\Framework\Exception\LocalizedException
+     * @throws NoSuchEntityException
+     * @throws LocalizedException
      */
     public function deleteById($supplierId);
 }
-

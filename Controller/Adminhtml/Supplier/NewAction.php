@@ -22,13 +22,13 @@ class NewAction extends Supplier
     protected $resultForwardFactory;
 
     /**
-     * @param Context        $context
-     * @param Registry       $coreRegistry
+     * @param Context $context
+     * @param Registry $coreRegistry
      * @param ForwardFactory $resultForwardFactory
      */
     public function __construct(
-        Context $context,
-        Registry $coreRegistry,
+        Context        $context,
+        Registry       $coreRegistry,
         ForwardFactory $resultForwardFactory
     ) {
         $this->resultForwardFactory = $resultForwardFactory;

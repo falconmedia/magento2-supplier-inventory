@@ -1,7 +1,22 @@
 <?xml version="1.0" ?>
-<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
-	<menu>
-		<add id="FalconMedia::top_level" module="FalconMedia_SupplierInventory" resource="Magento_Backend::content" sortOrder="10" title="Falcon Media - Supplier Inventory" parent="Magento_Catalog::catalog"/>
-		<add action="falconmedia_supplierinventory/supplier/index" id="FalconMedia_SupplierInventory::falconmedia_supplierinventory_supplier" module="FalconMedia_SupplierInventory" parent="FalconMedia::top_level" resource="Magento_Backend::content" sortOrder="10" title="Suppliers"/>
-	</menu>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="FalconMedia::supplier" module="FalconMedia_SupplierInventory" resource="Magento_Backend::content"
+             sortOrder="10" title="Falcon Media - Supplier Inventory" parent="Magento_Catalog::catalog"/>
+        <add action="falconmedia_supplierinventory/supplier/index"
+             id="FalconMedia_SupplierInventory::falconmedia_supplierinventory_supplier"
+             module="FalconMedia_SupplierInventory" parent="FalconMedia::supplier" resource="Magento_Backend::content"
+             sortOrder="10" title="Suppliers"/>
+        <add action="falconmedia_supplierinventory/importrun/index"
+             id="FalconMedia_SupplierInventory::import_run"
+             module="FalconMedia_SupplierInventory" parent="FalconMedia::supplier"
+             resource="FalconMedia_SupplierInventory::import_run_view"
+             sortOrder="20" title="Import Runs"/>
+        <add action="falconmedia_supplierinventory/importreport/index"
+             id="FalconMedia_SupplierInventory::import_report"
+             module="FalconMedia_SupplierInventory" parent="FalconMedia::supplier"
+             resource="FalconMedia_SupplierInventory::import_report_view"
+             sortOrder="21" title="Import Reports"/>
+    </menu>
 </config>

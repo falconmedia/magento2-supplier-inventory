@@ -38,68 +38,60 @@ class SupplierRepository implements SupplierRepositoryInterface
 
     /** @var SupplierSearchResultsInterfaceFactory */
     protected $searchResultsFactory;
-
-    /** @var CollectionProcessorInterface */
-    private $collectionProcessor;
-
     /** @var ResourceSupplier */
     protected $resource;
-
     /** @var ExtensibleDataObjectConverter */
     protected $extensibleDataObjectConverter;
-
     /** @var DataObjectProcessor */
     protected $dataObjectProcessor;
-
     /** @var DataObjectHelper */
     protected $dataObjectHelper;
-
+    /** @var JoinProcessorInterface */
+    protected $extensionAttributesJoinProcessor;
+    /** @var SupplierInterfaceFactory */
+    protected $dataSupplierFactory;
+    /** @var CollectionProcessorInterface */
+    private $collectionProcessor;
     /** @var StoreManagerInterface */
     private $storeManager;
 
-    /** @var JoinProcessorInterface */
-    protected $extensionAttributesJoinProcessor;
-
-    /** @var SupplierInterfaceFactory */
-    protected $dataSupplierFactory;
-
     /**
-     * @param ResourceSupplier                      $resource
-     * @param SupplierFactory                       $supplierFactory
-     * @param SupplierInterfaceFactory              $dataSupplierFactory
-     * @param SupplierCollectionFactory             $supplierCollectionFactory
+     * @param ResourceSupplier $resource
+     * @param SupplierFactory $supplierFactory
+     * @param SupplierInterfaceFactory $dataSupplierFactory
+     * @param SupplierCollectionFactory $supplierCollectionFactory
      * @param SupplierSearchResultsInterfaceFactory $searchResultsFactory
-     * @param DataObjectHelper                      $dataObjectHelper
-     * @param DataObjectProcessor                   $dataObjectProcessor
-     * @param StoreManagerInterface                 $storeManager
-     * @param CollectionProcessorInterface          $collectionProcessor
-     * @param JoinProcessorInterface                $extensionAttributesJoinProcessor
-     * @param ExtensibleDataObjectConverter         $extensibleDataObjectConverter
+     * @param DataObjectHelper $dataObjectHelper
+     * @param DataObjectProcessor $dataObjectProcessor
+     * @param StoreManagerInterface $storeManager
+     * @param CollectionProcessorInterface $collectionProcessor
+     * @param JoinProcessorInterface $extensionAttributesJoinProcessor
+     * @param ExtensibleDataObjectConverter $extensibleDataObjectConverter
      */
     public function __construct(
-        ResourceSupplier $resource,
-        SupplierFactory $supplierFactory,
-        SupplierInterfaceFactory $dataSupplierFactory,
-        SupplierCollectionFactory $supplierCollectionFactory,
+        ResourceSupplier                      $resource,
+        SupplierFactory                       $supplierFactory,
+        SupplierInterfaceFactory              $dataSupplierFactory,
+        SupplierCollectionFactory             $supplierCollectionFactory,
         SupplierSearchResultsInterfaceFactory $searchResultsFactory,
-        DataObjectHelper $dataObjectHelper,
-        DataObjectProcessor $dataObjectProcessor,
-        StoreManagerInterface $storeManager,
-        CollectionProcessorInterface $collectionProcessor,
-        JoinProcessorInterface $extensionAttributesJoinProcessor,
-        ExtensibleDataObjectConverter $extensibleDataObjectConverter
+        DataObjectHelper                      $dataObjectHelper,
+        DataObjectProcessor                   $dataObjectProcessor,
+        StoreManagerInterface                 $storeManager,
+        CollectionProcessorInterface          $collectionProcessor,
+        JoinProcessorInterface                $extensionAttributesJoinProcessor,
+        ExtensibleDataObjectConverter         $extensibleDataObjectConverter
     ) {
-        $this->resource                         = $resource;
-        $this->supplierFactory                  = $supplierFactory;
-        $this->supplierCollectionFactory        = $supplierCollectionFactory;
-        $this->searchResultsFactory             = $searchResultsFactory;
-        $this->dataObjectHelper                 = $dataObjectHelper;
-        $this->dataSupplierFactory              = $dataSupplierFactory;
-        $this->dataObjectProcessor              = $dataObjectProcessor;
-        $this->storeManager                     = $storeManager;
-        $this->collectionProcessor              = $collectionProcessor;
+        $this->resource = $resource;
+        $this->supplierFactory = $supplierFactory;
+        $this->supplierCollectionFactory = $supplierCollectionFactory;
+        $this->searchResultsFactory = $searchResultsFactory;
+        $this->dataObjectHelper = $dataObjectHelper;
+        $this->dataSupplierFactory = $dataSupplierFactory;
+        $this->dataObjectProcessor = $dataObjectProcessor;
+        $this->storeManager = $storeManager;
+        $this->collectionProcessor = $collectionProcessor;
         $this->extensionAttributesJoinProcessor = $extensionAttributesJoinProcessor;
-        $this->extensibleDataObjectConverter    = $extensibleDataObjectConverter;
+        $this->extensibleDataObjectConverter = $extensibleDataObjectConverter;
     }
 
     /**
@@ -134,23 +126,6 @@ class SupplierRepository implements SupplierRepositoryInterface
     }
 
     /**
-     * @param string $supplierId
-     *
-     * @return SupplierInterface
-     * @throws NoSuchEntityException
-     */
-    public function get($supplierId)
-    {
-        $supplier = $this->supplierFactory->create();
-        $this->resource->load($supplier, $supplierId);
-        if (!$supplier->getId()) {
-            throw new NoSuchEntityException(__('Supplier with id "%1" does not exist.', $supplierId));
-        }
-
-        return $supplier->getDataModel();
-    }
-
-    /**
      * @param SearchCriteriaInterface $criteria
      *
      * @return SupplierSearchResultsInterface
@@ -181,6 +156,16 @@ class SupplierRepository implements SupplierRepositoryInterface
     }
 
     /**
+     * @param string $supplierId
+     *
+     * @return bool
+     */
+    public function deleteById($supplierId)
+    {
+        return $this->delete($this->get($supplierId));
+    }
+
+    /**
      * @param SupplierInterface $supplier
      *
      * @return bool
@@ -208,10 +193,17 @@ class SupplierRepository implements SupplierRepositoryInterface
     /**
      * @param string $supplierId
      *
-     * @return bool
+     * @return SupplierInterface
+     * @throws NoSuchEntityException
      */
-    public function deleteById($supplierId)
+    public function get($supplierId)
     {
-        return $this->delete($this->get($supplierId));
+        $supplier = $this->supplierFactory->create();
+        $this->resource->load($supplier, $supplierId);
+        if (!$supplier->getId()) {
+            throw new NoSuchEntityException(__('Supplier with id "%1" does not exist.', $supplierId));
+        }
+
+        return $supplier->getDataModel();
     }
 }

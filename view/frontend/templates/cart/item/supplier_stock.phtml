@@ -1,0 +1,24 @@
+<?php
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Quote\Model\Quote\Item;
+
+/** @var Template $block */
+/** @var Item $item */
+/** @var Escaper $escaper */
+
+$item    = $block->getParentBlock()->getItem();
+
+?>
+
+<?php if ($item->getData('supplier_stock_label')): ?>
+    <div class="text-sm text-gray-600 mt-1">
+        <span class="font-medium">
+            <?= $escaper->escapeHtml(__('Availability')) ?>:
+        </span>
+        <span class="<?= $item->getData('supplier_stock_raw') ? 'text-green-700' : 'text-orange-600' ?>">
+            <?= $escaper->escapeHtml($item->getData('supplier_stock_label')) ?>
+        </span>
+    </div>
+<?php endif; ?>

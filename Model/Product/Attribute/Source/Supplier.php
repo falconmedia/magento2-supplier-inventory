@@ -9,28 +9,71 @@ declare(strict_types=1);
 
 namespace FalconMedia\SupplierInventory\Model\Product\Attribute\Source;
 
-class Supplier extends \Magento\Eav\Model\Entity\Attribute\Source\AbstractSource
+use FalconMedia\SupplierInventory\Model\ResourceModel\Supplier\CollectionFactory as SupplierCollectionFactory;
+use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
+
+/**
+ * Options of the product "supplier" attribute: the option value is the supplier_id of the supplier table.
+ */
+class Supplier extends AbstractSource
 {
+    public function __construct(
+        private readonly SupplierCollectionFactory $supplierCollectionFactory
+    ) {
+    }
+
     /**
-     * @return array
+     * @return array<int, array{value: string, label: \Magento\Framework\Phrase|string}>
      */
     public function getAllOptions()
     {
-        $this->_options = [
+        if (is_array($this->_options) && $this->_options !== []) {
+            return $this->_options;
+        }
+
+        $options = [
             ['value' => '', 'label' => __('Please Select')],
-            ['value' => '1', 'label' => __('Supplier 1')],
-            ['value' => '2', 'label' => __('Supplier 2')],
-            ['value' => '3', 'label' => __('Supplier 3')],
-            ['value' => '4', 'label' => __('Supplier 4')],
-            ['value' => '5', 'label' => __('Supplier 5')],
-            ['value' => '6', 'label' => __('Supplier 6')],
-            ['value' => '7', 'label' => __('Supplier 7')],
-            ['value' => '8', 'label' => __('Supplier 8')],
-            ['value' => '9', 'label' => __('Supplier 9')],
-            ['value' => '10', 'label' => __('Supplier 10')],
-            ['value' => '11', 'label' => __('Supplier 11')]
         ];
 
+        $collection = $this->supplierCollectionFactory->create();
+        $collection->addFieldToSelect(['supplier_id', 'supplier_name']);
+        $collection->setOrder('supplier_name', 'ASC');
+
+        foreach ($collection as $supplier) {
+            $supplierId = (string)$supplier->getData('supplier_id');
+            $supplierName = (string)$supplier->getData('supplier_name');
+            if ($supplierId === '' || $supplierName === '') {
+                continue;
+            }
+            $options[] = ['value' => $supplierId, 'label' => $supplierName];
+        }
+
+        $this->_options = $options;
+
         return $this->_options;
+    }
+
+    /**
+     * Supplier name for a supplier id, false when no supplier has that id.
+     *
+     * The parent falls back to the option at array index $value, which returns an option array
+     * for ids of deleted suppliers.
+     *
+     * @param string|int|null $value
+     * @return string|false
+     */
+    public function getOptionText($value)
+    {
+        if ($value === null || $value === '') {
+            return false;
+        }
+
+        foreach ($this->getAllOptions() as $option) {
+            if ((string)$option['value'] === (string)$value) {
+                return (string)$option['label'];
+            }
+        }
+
+        return false;
     }
 }

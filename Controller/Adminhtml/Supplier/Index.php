@@ -14,25 +14,21 @@ use Magento\Framework\View\Result\PageFactory;
 
 class Index extends Action
 {
-
     protected $resultPageFactory;
-
 
     /**
      * Constructor
      *
-     * @param Context     $context
+     * @param Context $context
      * @param PageFactory $resultPageFactory
      */
     public function __construct(
-        Context $context,
+        Context     $context,
         PageFactory $resultPageFactory
     ) {
         $this->resultPageFactory = $resultPageFactory;
         parent::__construct($context);
-
     }
-
 
     /**
      * Index action
@@ -44,8 +40,5 @@ class Index extends Action
         $resultPage = $this->resultPageFactory->create();
         $resultPage->getConfig()->getTitle()->prepend(__('Supplier'));
         return $resultPage;
-
     }
-
-
 }

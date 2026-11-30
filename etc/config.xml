@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/config.xsd">
+    <default>
+        <fm_supplier_inventory>
+            <cron>
+                <frequency_minutes>15</frequency_minutes>
+            </cron>
+        </fm_supplier_inventory>
+
+        <falconmedia_supplierinventory>
+            <delivery_time>
+                <fallback_shipping_days>3-5</fallback_shipping_days>
+            </delivery_time>
+        </falconmedia_supplierinventory>
+
+        <crontab>
+            <falconmedia_import>
+                <jobs>
+                    <falconmedia_supplierinventory_import_stock>
+                        <schedule>
+                            <cron_expr>*/15 * * * *</cron_expr>
+                        </schedule>
+                    </falconmedia_supplierinventory_import_stock>
+                </jobs>
+            </falconmedia_import>
+        </crontab>
+    </default>
+</config>

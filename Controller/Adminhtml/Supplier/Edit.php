@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace FalconMedia\SupplierInventory\Controller\Adminhtml\Supplier;
 
+use FalconMedia\SupplierInventory\Api\Data\SupplierInterface;
 use FalconMedia\SupplierInventory\Controller\Adminhtml\Supplier;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\Controller\ResultInterface;
@@ -21,13 +22,13 @@ class Edit extends Supplier
     protected $resultPageFactory;
 
     /**
-     * @param Context     $context
-     * @param Registry    $coreRegistry
+     * @param Context $context
+     * @param Registry $coreRegistry
      * @param PageFactory $resultPageFactory
      */
     public function __construct(
-        Context $context,
-        Registry $coreRegistry,
+        Context     $context,
+        Registry    $coreRegistry,
         PageFactory $resultPageFactory
     ) {
         $this->resultPageFactory = $resultPageFactory;
@@ -42,7 +43,7 @@ class Edit extends Supplier
     public function execute()
     {
         // 1. Get ID and create model
-        $id    = $this->getRequest()->getParam('supplier_id');
+        $id = $this->getRequest()->getParam('supplier_id');
         $model = $this->_objectManager->create(\FalconMedia\SupplierInventory\Model\Supplier::class);
 
         // 2. Initial checking
@@ -72,7 +73,7 @@ class Edit extends Supplier
         $resultPage->getConfig()->getTitle()->prepend(__('Suppliers'));
         $resultPage->getConfig()->getTitle()->prepend(
             $model->getId()
-                ? __('Edit Supplier %1', $model->getId())
+                ? __('Edit Supplier %1', $model->getData(SupplierInterface::SUPPLIER_NAME) ?: $model->getId())
                 : __('New Supplier')
         );
 

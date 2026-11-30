@@ -1,0 +1,146 @@
+{
+    "falconmedia_supplierinventory_supplier": {
+        "column": {
+            "supplier_id": true,
+            "include_in_cron": true,
+            "supplier_name": true,
+            "supplier_shipping_days": true,
+            "supplier_feed_url": true,
+            "supplier_feed_separator": true,
+            "supplier_feed_sku_field": true,
+            "supplier_feed_stock_field": true,
+            "supplier_feed_min_stock": true,
+            "supplier_portal_url": true,
+            "supplier_portal_username": true,
+            "supplier_portal_password": true,
+            "cost_crawl_enabled": true,
+            "cost_crawl_cron_expr": true,
+            "cost_crawl_run_requested": true,
+            "cost_crawl_last_run_at": true,
+            "cost_crawl_last_status": true,
+            "cost_crawl_last_message": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "fm_supplier_import_rules": {
+        "column": {
+            "entity_id": true,
+            "supplier_id": true,
+            "conflict_supplier_policy": true,
+            "local_stock_behavior": true,
+            "unchanged_status_supplier_stock_policy": true,
+            "supplier_available_backorders": true,
+            "out_of_stock_backorders": true,
+            "is_active": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "FM_SUPPLIER_IMPORT_RULES_IS_ACTIVE_IDX": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FM_SUPPLIER_IMPORT_RULES_SUPPLIER_ID_UQ": true
+        }
+    },
+    "fm_supplier_import_runs": {
+        "column": {
+            "entity_id": true,
+            "supplier_id": true,
+            "supplier_name": true,
+            "started_at": true,
+            "finished_at": true,
+            "duration_seconds": true,
+            "status": true,
+            "total_feed_rows": true,
+            "matched_rows": true,
+            "updated_rows": true,
+            "skipped_rows": true,
+            "warning_rows": true,
+            "missing_rows": true,
+            "error_rows": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "FM_SUPPLIER_IMPORT_RUNS_SUPPLIER_ID_IDX": true,
+            "FM_SUPPLIER_IMPORT_RUNS_STARTED_AT_IDX": true,
+            "FM_SUPPLIER_IMPORT_RUNS_FINISHED_AT_IDX": true,
+            "FM_SUPPLIER_IMPORT_RUNS_STATUS_IDX": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "fm_supplier_import_reports": {
+        "column": {
+            "entity_id": true,
+            "run_id": true,
+            "supplier_id": true,
+            "supplier_name": true,
+            "product_id": true,
+            "sku": true,
+            "status": true,
+            "store_qty": true,
+            "supplier_qty": true,
+            "is_skipped": true,
+            "is_error": true,
+            "is_warning": true,
+            "is_missing": true,
+            "decision_code": true,
+            "action_code": true,
+            "information": true,
+            "timestamp_last_ran": true,
+            "timestamp_last_update": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "FM_SUPPLIER_IMPORT_REPORTS_RUN_ID_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_SUPPLIER_ID_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_SKU_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_STATUS_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_IS_SKIPPED_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_IS_ERROR_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_IS_WARNING_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_IS_MISSING_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_DECISION_CODE_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_ACTION_CODE_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_TIMESTAMP_LAST_RAN_IDX": true,
+            "FM_SUPPLIER_IMPORT_REPORTS_TIMESTAMP_LAST_UPDATE_IDX": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "quote": {
+        "column": {
+            "delivery_time_label": true,
+            "delivery_days_min": true,
+            "delivery_days_max": true
+        }
+    },
+    "quote_item": {
+        "column": {
+            "delivery_time_label": true,
+            "delivery_days_min": true,
+            "delivery_days_max": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "delivery_time_label": true,
+            "delivery_days_min": true,
+            "delivery_days_max": true
+        }
+    },
+    "sales_order_item": {
+        "column": {
+            "delivery_time_label": true,
+            "delivery_days_min": true,
+            "delivery_days_max": true
+        }
+    }
+}
